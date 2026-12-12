@@ -31,7 +31,7 @@ def score_of(seq, account, sink, amount, grade):
     class premium and the sink adds a small weight; the sum stays well under
     the ceiling a question may name.
     """
-    return amount + GRADE[grade] * 50
+    return amount + GRADE[grade] * 50 + SINK[sink]
 
 
 def parse(lines, budget=None):
@@ -54,6 +54,10 @@ def parse(lines, budget=None):
             refuse("bad_seq")
             continue
         seq = int(seq)
+        if not 1 <= seq <= 999999:
+            refuse("bad_seq")
+            continue
+        account = account.lower()
         if not _ACCOUNT.match(account):
             refuse("bad_account")
             continue
